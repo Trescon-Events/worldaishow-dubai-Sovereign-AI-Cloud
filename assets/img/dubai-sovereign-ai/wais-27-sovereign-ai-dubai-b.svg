@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 180" fill="none">
+  <text x="96" y="36" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="3" fill="#0091F0">WORLD</text>
+  <text x="68" y="128" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="800" font-size="108" letter-spacing="-4" fill="#0091F0">a</text>
+  <rect x="128" y="68" width="24" height="60" rx="4" fill="#0091F0"/>
+  <circle cx="140" cy="52" r="13" stroke="#0091F0" stroke-width="3" stroke-dasharray="4 3"/>
+  <circle cx="140" cy="52" r="6.5" fill="#0091F0"/>
+  <text x="96" y="166" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="800" font-size="36" letter-spacing="3.8" fill="#0091F0">SHOW</text>
+  <line x1="210" y1="12" x2="210" y2="168" stroke="#071224" stroke-opacity="0.28" stroke-width="2"/>
+  <text x="236" y="84" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="700" font-size="38" letter-spacing="-0.6" fill="#071224">Sovereign AI &amp;</text>
+  <text x="236" y="132" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="700" font-size="38" letter-spacing="-0.6" fill="#071224">Cloud</text>
+</svg>
