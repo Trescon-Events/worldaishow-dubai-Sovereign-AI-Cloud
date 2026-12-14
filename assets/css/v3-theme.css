@@ -2715,22 +2715,34 @@ section[id] {
   .v3-organizer-split { grid-template-columns: 1fr; }
 }
 
+.v3-organizer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
 .v3-trescon-badge {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px 26px;
+  justify-content: center;
+  padding: 24px 32px;
   border-radius: 8px;
   background: rgba(0, 42, 74, 0.55);
   border: 1px solid rgba(0, 105, 184, 0.42);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.v3-trescon-wordmark {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #FFFFFF;
+.v3-trescon-badge:hover {
+  border-color: var(--color-teal-500);
+  background: rgba(0, 42, 74, 0.75);
+}
+
+.v3-trescon-logo {
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+  display: block;
 }
 
 .v3-footer {
