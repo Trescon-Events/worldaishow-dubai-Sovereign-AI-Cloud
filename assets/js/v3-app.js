@@ -3,38 +3,48 @@
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 1. FLOATING HEADER SUB-NAVIGATION TRAYS ---------- */
-  var headerShell = document.querySelector('.v3-header-shell');
-  var trayTriggers = Array.prototype.slice.call(document.querySelectorAll('[data-tray-target]'));
-  var trays = Array.prototype.slice.call(document.querySelectorAll('[data-tray-id]'));
-  var defaultTrayId = headerShell ? headerShell.getAttribute('data-default-tray') : '';
+  /* ---------- 1. STICKY HEADER SCROLL STATE & DARK DROPDOWNS ---------- */
+  var headerShell = document.getElementById('v3-header') || document.querySelector('.v3-header-shell');
+  var dropdownItems = Array.prototype.slice.call(document.querySelectorAll('.v3-nav-item[data-dropdown]'));
 
-  function showTray(trayId) {
-    trays.forEach(function (tray) {
-      tray.classList.toggle('is-open', tray.getAttribute('data-tray-id') === trayId);
-    });
-    trayTriggers.forEach(function (trigger) {
-      var open = trigger.getAttribute('data-tray-target') === trayId;
-      trigger.classList.toggle('tray-open', open);
-      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  function closeAllDropdowns(exceptItem) {
+    dropdownItems.forEach(function (item) {
+      if (item === exceptItem) return;
+      item.classList.remove('is-open');
+      var link = item.querySelector('.v3-nav-link');
+      if (link) link.setAttribute('aria-expanded', 'false');
     });
   }
 
-  trayTriggers.forEach(function (trigger) {
-    var targetId = trigger.getAttribute('data-tray-target');
-    trigger.addEventListener('mouseenter', function () {
-      showTray(targetId);
+  dropdownItems.forEach(function (item) {
+    var link = item.querySelector('.v3-nav-link');
+    item.addEventListener('mouseenter', function () {
+      closeAllDropdowns(item);
+      item.classList.add('is-open');
+      if (link) link.setAttribute('aria-expanded', 'true');
     });
-    trigger.addEventListener('focus', function () {
-      showTray(targetId);
+    item.addEventListener('mouseleave', function () {
+      item.classList.remove('is-open');
+      if (link) link.setAttribute('aria-expanded', 'false');
+    });
+    item.addEventListener('focusin', function () {
+      closeAllDropdowns(item);
+      item.classList.add('is-open');
+      if (link) link.setAttribute('aria-expanded', 'true');
+    });
+    item.addEventListener('focusout', function (e) {
+      if (!item.contains(e.relatedTarget)) {
+        item.classList.remove('is-open');
+        if (link) link.setAttribute('aria-expanded', 'false');
+      }
     });
   });
 
-  if (headerShell) {
-    headerShell.addEventListener('mouseleave', function () {
-      showTray(defaultTrayId || '');
-    });
-  }
+  document.addEventListener('click', function (e) {
+    if (headerShell && !headerShell.contains(e.target)) {
+      closeAllDropdowns(null);
+    }
+  });
 
   /* ---------- 2. MOBILE SLIDE-OVER DRAWER ---------- */
   var drawerBtn = document.getElementById('v3-drawer-toggle');
@@ -63,8 +73,11 @@
     backdrop.addEventListener('click', function () { setDrawer(false); });
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) {
-      setDrawer(false);
+    if (e.key === 'Escape') {
+      closeAllDropdowns(null);
+      if (drawer && drawer.classList.contains('is-open')) {
+        setDrawer(false);
+      }
     }
   });
 
@@ -166,17 +179,20 @@
       var mailtoHref = 'mailto:vinay@worldaishow.com?subject=' + encodeURIComponent(formScope + ' — World AI Show Sovereign AI & Cloud Dubai 2027') + '&body=' + encodeURIComponent(lines.join('\n'));
 
       if (statusEl) {
-        statusEl.innerHTML = 'Thank you. Your <strong>' + formScope + '</strong> details have been prepared for HubSpot Portal <code>2953901</code> &amp; commercial routing to <strong>vinay@worldaishow.com</strong>. <a href="' + mailtoHref + '" style="color:#F15928;text-decoration:underline;font-weight:700;margin-left:6px;">Send directly via email &#8599;</a>';
+        statusEl.innerHTML = 'Thank you. Your <strong>' + formScope + '</strong> details have been prepared for HubSpot Portal <code>2953901</code> &amp; commercial routing to <strong>vinay@worldaishow.com</strong>. <a href="' + mailtoHref + '" style="color:#33B1BD;text-decoration:underline;font-weight:700;margin-left:6px;">Send directly via email &#8599;</a>';
         statusEl.classList.add('is-visible');
       }
       form.reset();
     });
   });
 
-  /* ---------- 7. BACK TO TOP & SCROLL REVEAL ---------- */
+  /* ---------- 7. HEADER SCROLL STATE, BACK TO TOP & SCROLL REVEAL ---------- */
   var topBtn = document.getElementById('v3-top-btn');
   function onScroll() {
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (headerShell) {
+      headerShell.classList.toggle('is-scrolled', y > 24);
+    }
     if (topBtn) {
       topBtn.classList.toggle('is-visible', y > 240);
     }
