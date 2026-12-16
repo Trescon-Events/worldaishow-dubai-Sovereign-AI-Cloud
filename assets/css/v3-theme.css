@@ -511,6 +511,45 @@ article[id].v3-anchor-target {
   background-color: rgba(0, 63, 110, 0.55);
 }
 
+/* Text Link CTA (Hero Dark · BRAND_GUIDELINES.md Section 5A) */
+.bb-btn-text-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 6px;
+  background: transparent;
+  color: #FFFFFF;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.80);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: 0 2px 12px rgba(8, 18, 30, 0.72);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.18s var(--ease-executive);
+}
+
+.bb-btn-text-dark:hover {
+  color: var(--color-teal-300);
+  border-bottom-color: var(--color-teal-300);
+}
+
+.bb-btn-text-dark:active {
+  transform: scale(0.98);
+}
+
+.bb-arrow {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease-executive);
+}
+
+.bb-btn:hover .bb-arrow,
+.bb-btn-text-dark:hover .bb-arrow {
+  transform: translateX(4px);
+}
+
 /* White CTA (Fallback for high contrast surfaces) */
 .bb-btn-white {
   background-color: #FFFFFF;
@@ -1053,7 +1092,7 @@ article[id].v3-anchor-target {
 .v3-hero-logo {
   width: min(540px, 100%);
   height: auto;
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .v3-hero-eyebrow {
@@ -1138,11 +1177,65 @@ article[id].v3-anchor-target {
   .v3-hero-meta-sep { display: none; }
 }
 
+/* Hero Date & Location Row (BRAND_GUIDELINES.md Section 3B) */
+.v3-hero-dateline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 28px;
+}
+
+.v3-hero-date-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.625;
+  color: var(--color-sovereign-50);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .v3-hero-date-item {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .v3-hero-date-item {
+    font-size: 17px;
+  }
+}
+
+.v3-hero-date-ico {
+  width: 18px;
+  height: 18px;
+  color: var(--color-teal-400);
+  flex-shrink: 0;
+}
+
+.v3-hero-date-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+@media (max-width: 479px) {
+  .v3-hero-date-sep {
+    display: none;
+  }
+}
+
 .v3-hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 16px 32px;
 }
 
 /* Inner Page Hero (Midnight Core + DarkBrandBackdrop + 2px Blue/Teal Bottom Hairline) */
