@@ -1824,7 +1824,7 @@ article[id].v3-anchor-target {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(8, 18, 30, 0.45) 0%, rgba(8, 18, 30, 0.14) 45%, rgba(8, 18, 30, 0.86) 100%);
+  background: linear-gradient(180deg, rgba(8, 18, 30, 0.08) 0%, rgba(8, 18, 30, 0) 55%, rgba(8, 18, 30, 0.24) 100%);
   pointer-events: none;
 }
 
