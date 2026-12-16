@@ -1800,7 +1800,7 @@ article[id].v3-anchor-target {
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   overflow: hidden;
 }
 
@@ -1934,7 +1934,7 @@ article[id].v3-anchor-target {
 
 .v3-speaker-card {
   position: relative;
-  min-height: 270px;
+  min-height: 215px;
   border-radius: 8px;
   background: rgba(0, 42, 74, 0.50);
   border: 1px solid rgba(0, 105, 184, 0.40);
@@ -1989,7 +1989,7 @@ article[id].v3-anchor-target {
   font-weight: 700;
   line-height: 1.25;
   color: #FFFFFF;
-  margin: 14px 0 8px;
+  margin: 0 0 8px;
 }
 
 .v3-speaker-desc {
