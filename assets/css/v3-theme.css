@@ -3446,7 +3446,7 @@ article[id].v3-anchor-target {
   font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.45rem);
   font-weight: 600;
   color: var(--color-teal-300);
-  margin-top: 10px;
+  margin: 12px 0 22px;
   letter-spacing: -0.01em;
 }
 
