@@ -124,6 +124,12 @@
     dayPanels.forEach(function (panel) {
       panel.hidden = panel.getAttribute('data-day-panel') !== normalized;
     });
+    Array.prototype.slice.call(document.querySelectorAll('.v3-subbar-link')).forEach(function (sub) {
+      var href = sub.getAttribute('href') || '';
+      if (href.indexOf('#day-') !== -1) {
+        sub.classList.toggle('is-active', href.indexOf('#' + normalized) !== -1);
+      }
+    });
     if (updateHash && window.history && window.history.replaceState) {
       window.history.replaceState(null, '', '#' + normalized);
     }
